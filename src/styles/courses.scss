@@ -1,0 +1,104 @@
+@use 'sizes' as *;
+@use 'colors';
+
+.Courses {
+  margin: 0 size(2);
+
+  &__content {
+    margin: auto;
+    width: 100%;
+    max-width: $content-size;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
+    gap: size(3.75);
+
+    @media (max-width: $screen-md) {
+      grid-template-columns: 1fr;
+      gap: size(2);
+    }
+  }
+}
+
+.Course {
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+
+  overflow: hidden;
+  border-radius: size(0.5);
+  box-shadow: inset 0 0 0 1px colors.$border-card;
+  padding-bottom: size(3);
+
+  &__image {
+    margin-bottom: size(3);
+    height: 240px;
+
+    @media (max-width: $screen-md) {
+      margin-bottom: size(1.5);
+      height: 160px;
+    }
+
+    &-inner {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__tag {
+    display: inline-block;
+    color: colors.$foreground-alt;
+    padding: 0 size(1);
+    border-radius: size(0.5);
+    font-size: size(1.75);
+    line-height: 1.5;
+    margin: 0 size(3) size(2.5);
+
+    @media (max-width: $screen-md) {
+      margin: 0 size(2) size(1.5);
+    }
+  }
+
+  &__title {
+    font-size: size(2.5);
+    line-height: 1.5;
+    font-weight: 700;
+    margin: 0 size(3) size(2.5);
+
+    @media (max-width: $screen-md) {
+      margin: 0 size(2) size(1.5);
+      font-size: size(2);
+    }
+  }
+
+  &__footnote {
+    margin: 0 size(3);
+
+    font-size: size(2.25);
+    line-height: 1.5;
+    color: colors.$foreground-secondary;
+    display: flex;
+    gap: size(1);
+    align-items: center;
+
+    @media (max-width: $screen-md) {
+      margin: 0 size(2);
+      font-size: size(2);
+    }
+
+    &-cost {
+      display: inline-block;
+
+      font-weight: 700;
+      color: colors.$foreground-active;
+    }
+
+    &-separator {
+      display: block;
+      width: 1px;
+      height: size(2);
+      background: colors.$foreground-secondary;
+    }
+  }
+}

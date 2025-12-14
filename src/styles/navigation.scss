@@ -3,13 +3,12 @@
 @use 'colors';
 
 .Navigation {
-  box-sizing: border-box;
   margin: 0 size(2);
 
   &__content {
     margin: auto;
     width: 100%;
-    max-width: #{$content-size + size(4)};
+    max-width: $content-size;
     display: flex;
     justify-content: space-between;
     gap: size(2);
@@ -36,8 +35,8 @@
     white-space: nowrap;
 
     &_active {
-      color: colors.$foreground-active;
-      box-shadow: inset 0 0 0 1px colors.$foreground-active;
+      color: colors.$border-active;
+      box-shadow: inset 0 0 0 1px colors.$border-active;
       border-radius: size(0.5);
     }
   }
@@ -46,5 +45,43 @@
     font-size: size(1.25);
     font-weight: 900;
     line-height: 1.5;
+  }
+}
+
+.Navigation-search {
+  position: relative;
+  width: 100%;
+  max-width: 315px;
+
+  &__input {
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: size(1.75);
+    line-height: 1.5;
+    
+    padding: size(1.375) /* Оптическое смещение */ size(2) size(1.25);
+    width: 100%;
+
+    border: 1px solid colors.$border-input;
+    border-radius: size(0.5);
+    color: colors.$foreground;
+
+    &::placeholder {
+      color: colors.$foreground-disabled;
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: size(2);
+    margin: auto;
+  }
+
+  &__input:focus + .Navigation-search__icon, // Редактирование поля
+  &__input:hover + .Navigation-search__icon { // Кейс для кнопки стирания
+    display: none;
   }
 }

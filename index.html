@@ -22,9 +22,31 @@
               </a>
             </template>
           </div>
+          <div class="Navigation-search">
+            <input id="filter-search" class="Navigation-search__input" type="search" placeholder="Search course...">
+            <img class="Navigation-search__icon" src="/search.svg" alt="search icon" width="16" height="16">
+          </div>
         </div>
         
       </nav>
+      <div class="Courses">
+        <div class="Courses__content">
+          <template id="course">
+            <a data-slot="link" class="Course">
+              <div class="Course__image">
+                <img class="Course__image-inner" data-slot="image" width="390" height="240" />
+              </div>
+              <div class="Course__tag" data-slot="tag">Tag</div>
+              <h2 class="Course__title" data-slot="title">Title</h2>
+              <p class="Course__footnote">
+                <span class="Course__footnote-cost" data-slot="cost">$100</span>
+                <hl class="Course__footnote-separator"></hl>
+                <span data-slot="author">by Author</span>
+              </p>
+            </a>
+          </template>
+        </div>
+      </div>
     </main>
     
     <script type="module" src="/src/main.js"></script>
