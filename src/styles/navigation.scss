@@ -58,7 +58,7 @@
   max-width: 315px;
 
   &__input {
-    background: transparent;
+    background: colors.$background;
     border: none;
     font-family: inherit;
     font-size: size(1.75);
