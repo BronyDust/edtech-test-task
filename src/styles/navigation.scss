@@ -1,0 +1,50 @@
+
+@use 'sizes' as *;
+@use 'colors';
+
+.Navigation {
+  box-sizing: border-box;
+  margin: 0 size(2);
+
+  &__content {
+    margin: auto;
+    width: 100%;
+    max-width: #{$content-size + size(4)};
+    display: flex;
+    justify-content: space-between;
+    gap: size(2);
+    flex-wrap: wrap;
+  }
+}
+
+.Navigation-tags {
+  display: flex;
+  gap: size(1.5);
+  overflow: auto;
+  
+  &__button {
+    display: flex;
+    gap: size(0.5);
+    align-items: flex-start;
+
+    color: colors.$foreground-disabled;
+    font-size: size(2);
+    line-height: 1.6;
+    font-weight: 700;
+    text-decoration: none;
+    padding: size(1.25) size(2.5);
+    white-space: nowrap;
+
+    &_active {
+      color: colors.$foreground-active;
+      box-shadow: inset 0 0 0 1px colors.$foreground-active;
+      border-radius: size(0.5);
+    }
+  }
+
+  &__button-count {
+    font-size: size(1.25);
+    font-weight: 900;
+    line-height: 1.5;
+  }
+}

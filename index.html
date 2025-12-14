@@ -12,7 +12,17 @@
       <h1 class="Header__title">Our online courses</h1>
     </header>
     <main>
-      <nav>
+      <nav class="Navigation">
+        <div class="Navigation__content">
+          <div class="Navigation-tags">
+            <template id="category-filter-button">
+              <a class="Navigation-tags__button" data-slot="link">
+                <div data-slot="name">Tag</div>
+                <div class="Navigation-tags__button-count" data-slot="count">0</div>
+              </a>
+            </template>
+          </div>
+        </div>
         
       </nav>
     </main>
