@@ -20,12 +20,8 @@ export class NavigatingCourses extends Courses {
   constructor(coursesData) {
     super(coursesData);
 
-    this.tagButtonTemplate = document.querySelector('#category-filter-button');
-    this.tagRoot = this.tagButtonTemplate.parentNode;
-
-    this.searchInput = document.querySelector('#filter-search');
-    this.cardTemplate = document.querySelector('#course');
-    this.cardsRoot = this.cardTemplate.parentNode;
+    this._setupTemplates();
+    this._setupLoadMore();
 
     // при обновлении # вызывать ререндер
     window.addEventListener('hashchange', () => {
@@ -38,6 +34,34 @@ export class NavigatingCourses extends Courses {
       this.render();
     }, USER_INPUT_THROTTLE_MS);
     this.searchInput.addEventListener('input', debouncedRender);
+  }
+
+  /** Верстка кнопки "Load more" */
+  _setupLoadMore() {
+    this.loadMoreElement = document.createElement('div');
+    this.loadMoreElement.classList.add('Load-more');
+
+    const loadMoreButton = document.createElement('button');
+    loadMoreButton.classList.add('Load-more__button');
+    loadMoreButton.innerHTML = `
+        <img class="Load-more__icon" src="/load.svg" alt="load more" width="20" height="20">
+        <span>Load more</span>`;
+
+    loadMoreButton.onclick = () => {
+      this.page++;
+      this.render();
+    };
+    this.loadMoreElement.appendChild(loadMoreButton);
+  }
+
+  /** Достает ссылки на темплейты для логики курсов */
+  _setupTemplates() {
+    this.tagButtonTemplate = document.querySelector('#category-filter-button');
+    this.tagRoot = this.tagButtonTemplate.parentNode;
+
+    this.searchInput = document.querySelector('#filter-search');
+    this.cardTemplate = document.querySelector('#course');
+    this.cardsRoot = this.cardTemplate.parentNode;
   }
 
   /** Достает тэг из url */
@@ -134,20 +158,9 @@ export class NavigatingCourses extends Courses {
     }
 
     if (coursesToShow.length < coursesFiltered.length) {
-      const loadMoreWrapper = document.createElement('div');
-
-      const loadMoreButton = document.createElement('button');
-      loadMoreButton.innerHTML = `
-        <img src="/load.svg" alt="load more" width="20" height="20">
-        <span>Load more</span>`;
-
-      loadMoreButton.onclick = () => {
-        this.page++;
-        this.render();
-      };
-
-      loadMoreWrapper.appendChild(loadMoreButton);
-      this.cardsRoot.appendChild(loadMoreWrapper);
+      this.cardsRoot.parentNode.appendChild(this.loadMoreElement);
+    } else {
+      this.loadMoreElement.remove();
     }
   }
 

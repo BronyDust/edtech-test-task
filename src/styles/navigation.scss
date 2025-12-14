@@ -3,7 +3,11 @@
 @use 'colors';
 
 .Navigation {
-  margin: 0 size(2);
+  margin: 0 size(2) size(7.5);
+
+  @media (max-width: $screen-md) {
+    margin: 0 size(2) size(3);
+  }
 
   &__content {
     margin: auto;

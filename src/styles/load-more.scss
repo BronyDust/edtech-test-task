@@ -1,0 +1,26 @@
+@use 'sizes' as *;
+@use 'colors';
+
+.Load-more {
+  text-align: center;
+  margin: 0 0 size(11);
+
+  &__button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: size(2);
+    font-size: size(2);
+    line-height: 1.6;
+    font-weight: 700;
+    color: colors.$foreground-action;
+  }
+
+  &__icon {
+    width: size(3);
+    height: size(3);
+  }
+}
