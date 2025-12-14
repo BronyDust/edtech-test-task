@@ -1,1 +1,7 @@
-$font-base: 14px;
+$base: 8px;
+
+@function size($multiplier) {
+  @return $base * $multiplier;
+}
+
+$screen-md: 756px;

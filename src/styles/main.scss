@@ -4,11 +4,10 @@
 // Общие стили
 :root {
   font-family: 'Lato', sans-serif;
-  font-size: sizes.$font-base;
+  font-size: sizes.$base;
   line-height: 1;
   font-weight: 400;
 
-  color-scheme: light dark;
   color: colors.$foreground;
   background-color: colors.$background;
 
@@ -16,4 +15,9 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  box-sizing: border-box;
+  margin: 0;
 }
